@@ -1,1 +1,98 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SellBazars - Online Shopping Bangladesh</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+header{background:#087c49;color:white;padding:18px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin:6px 0 0}
+.search{padding:15px;text-align:center;background:white}
+.search input{width:95%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px}
+nav button{border:0;background:#087c49;color:white;padding:10px 15px;border-radius:20px}
+.banner{background:#d9f5e7;text-align:center;padding:35px 15px}
+.banner h2{color:#087c49;font-size:27px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+.product{background:white;border-radius:10px;padding:12px;text-align:center;box-shadow:0 2px 8px #ddd}
+.product .pic{height:110px;background:#edf4ef;display:flex;align-items:center;justify-content:center;font-size:48px;border-radius:8px}
+.product h3{font-size:15px}
+.price{color:#087c49;font-weight:bold}
+.product button{background:#087c49;color:white;border:0;padding:10px;border-radius:6px;width:100%}
+footer{background:#222;color:white;text-align:center;padding:25px;margin-top:20px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SellBazars</h1>
+<p>আপনার পছন্দের কেনাকাটা, এখন অনলাইনে!</p>
+</header>
+
+<div class="search">
+<input id="search" placeholder="পণ্য খুঁজুন..." oninput="showProducts()">
+</div>
+
+<div class="banner">
+<h2>Welcome to SellBazars.com</h2>
+<p>সারা বাংলাদেশে অনলাইন শপিং ও ডেলিভারি</p>
+<h3>বিশ্বস্ত কেনাকাটার ঠিকানা</h3>
+</div>
+
+<nav>
+<button onclick="filter('সব')">সব পণ্য</button>
+<button onclick="filter('ইলেকট্রনিক্স')">ইলেকট্রনিক্স</button>
+<button onclick="filter('ফ্যাশন')">ফ্যাশন</button>
+<button onclick="filter('ঘর')">ঘর ও গৃহস্থালি</button>
+<button onclick="filter('অন্যান্য')">অন্যান্য</button>
+</nav>
+
+<h2 style="text-align:center">আমাদের পণ্যসমূহ</h2>
+<div class="products" id="products"></div>
+
+<footer>
+<h2>SellBazars.com</h2>
+<p>সারা বাংলাদেশে ডেলিভারি</p>
+<p>WhatsApp: 01714679313</p>
+<p>© 2026 SellBazars. All Rights Reserved.</p>
+</footer>
+
+<script>
+const items=[
+{name:"স্মার্ট ফোন",price:15000,cat:"ইলেকট্রনিক্স",pic:"📱"},
+{name:"হেডফোন",price:850,cat:"ইলেকট্রনিক্স",pic:"🎧"},
+{name:"স্মার্ট ওয়াচ",price:1200,cat:"ইলেকট্রনিক্স",pic:"⌚"},
+{name:"টি-শার্ট",price:550,cat:"ফ্যাশন",pic:"👕"},
+{name:"জুতা",price:1200,cat:"ফ্যাশন",pic:"👟"},
+{name:"ব্যাগ",price:950,cat:"ফ্যাশন",pic:"👜"},
+{name:"রান্নার পাত্র",price:750,cat:"ঘর",pic:"🍲"},
+{name:"ঘড়ি",price:1100,cat:"অন্যান্য",pic:"🕒"}
+];
+let selected="সব";
+function filter(cat){selected=cat;showProducts()}
+function showProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=items.filter(p=>(selected==="সব"||p.cat===selected)&&p.name.toLowerCase().includes(q));
+document.getElementById("products").innerHTML=list.map(p=>`
+<div class="product">
+<div class="pic">${p.pic}</div>
+<h3>${p.name}</h3>
+<p class="price">৳ ${p.price.toLocaleString("en-US")}</p>
+<button onclick="order('${p.name}',${p.price})">WhatsApp-এ অর্ডার</button>
+</div>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি</p>";
+}
+function order(name,price){
+let msg=`আমি ${name} অর্ডার করতে চাই। দাম: ৳${price}। আমার নাম ও ঠিকানা জানানোর ব্যবস্থা করুন।`;
+window.open("https://wa.me/8801714679313?text="+encodeURIComponent(msg),"_blank");
+}
+showProducts();
+</script>
+</body>
+</html>
+
+HTML
