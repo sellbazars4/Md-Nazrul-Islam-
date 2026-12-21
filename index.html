@@ -1,4 +1,4 @@
-Writing
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -8,162 +8,56 @@ Writing
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f5f6fa;
- color:#222;
-}
-header{
- background:#087c49;
- color:white;
- padding:18px;
- text-align:center;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+header{background:#087c49;color:white;padding:18px;text-align:center}
 header h1{margin:0;font-size:28px}
-header p{margin:6px 0}
-
-.search{
- padding:15px;
- text-align:center;
- background:white;
-}
-.search input{
- width:95%;
- max-width:500px;
- padding:13px;
- border:1px solid #ccc;
- border-radius:8px;
- font-size:16px;
-}
-.banner{
- background:#d9f5e7;
- text-align:center;
- padding:30px 15px;
-}
+.search{padding:15px;text-align:center;background:white}
+.search input{width:95%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.banner{background:#d9f5e7;text-align:center;padding:25px 15px}
 .banner h2{color:#087c49}
-
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:8px;
- padding:12px;
-}
-button{
- cursor:pointer;
-}
-nav button{
- border:0;
- background:#087c49;
- color:white;
- padding:10px 15px;
- border-radius:20px;
-}
-.products{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- padding:12px;
-}
-.product{
- background:white;
- border-radius:10px;
- padding:12px;
- text-align:center;
- box-shadow:0 2px 8px #ddd;
-}
-.pic{
- height:110px;
- background:#edf4ef;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:48px;
- border-radius:8px;
-}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px}
+button{cursor:pointer}
+nav button,.product button,.action{border:0;background:#087c49;color:white;padding:10px 15px;border-radius:7px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+.product{background:white;border-radius:10px;padding:12px;text-align:center;box-shadow:0 2px 8px #ddd}
+.pic{height:110px;background:#edf4ef;display:flex;align-items:center;justify-content:center;font-size:48px;border-radius:8px}
 .product h3{font-size:15px}
-.price{
- color:#087c49;
- font-weight:bold;
-}
-.product button{
- background:#087c49;
- color:white;
- border:0;
- padding:10px;
- border-radius:6px;
- width:100%;
- margin-top:7px;
-}
-.cart-section{
- background:white;
- margin:15px;
- padding:15px;
- border-radius:10px;
-}
-.cart-item{
- border-bottom:1px solid #ddd;
- padding:12px 0;
-}
-.cart-controls{
- display:flex;
- gap:10px;
- align-items:center;
- margin-top:8px;
- flex-wrap:wrap;
-}
-.cart-controls button{
- border:0;
- padding:7px 12px;
- border-radius:5px;
- background:#087c49;
- color:white;
-}
+.price{color:#087c49;font-weight:bold}
+.product button{width:100%;margin-top:7px}
+.cart-section{background:white;margin:15px;padding:15px;border-radius:10px}
+.cart-item{border-bottom:1px solid #ddd;padding:12px 0}
+.cart-controls{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.cart-controls button{border:0;padding:7px 12px;border-radius:5px;background:#087c49;color:white}
 .remove{background:#dc2626!important}
-.total{
- font-size:20px;
- font-weight:bold;
- color:#087c49;
-}
-#checkout{
- display:none;
- background:#f0f7f2;
- padding:15px;
- border-radius:8px;
- margin-top:15px;
-}
-#checkout input,#checkout textarea{
- width:100%;
- padding:12px;
- margin:7px 0;
- border:1px solid #ccc;
- border-radius:6px;
- font-size:16px;
-}
-.action{
- background:#087c49;
- color:white;
- border:0;
- padding:12px 20px;
- border-radius:7px;
- margin-top:10px;
-}
-footer{
- background:#222;
- color:white;
- text-align:center;
- padding:25px;
- margin-top:20px;
-}
-@media(min-width:700px){
- .products{grid-template-columns:repeat(4,1fr)}
-}
+.total{font-size:20px;font-weight:bold;color:#087c49}
+#checkout{display:none;background:#f0f7f2;padding:15px;border-radius:8px;margin-top:15px}
+#checkout input,#checkout textarea,.admin-box input,.admin-box select{
+width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:6px;font-size:16px}
+.action{padding:12px 20px;margin-top:10px}
+footer{background:#222;color:white;text-align:center;padding:25px;margin-top:20px}
+.admin-link{background:#444;color:white;border:0;border-radius:6px;padding:9px 15px}
+#adminPanel{display:none;background:#eef5f0;padding:15px;min-height:100vh}
+.admin-box{background:white;padding:15px;border-radius:10px;margin:12px 0}
+.admin-box h3{color:#087c49}
+.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#e0f3e8;padding:15px;border-radius:8px;text-align:center}
+.stat strong{display:block;font-size:22px;color:#087c49;margin-top:7px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table td,.admin-table th{border:1px solid #ddd;padding:8px;text-align:left}
+.admin-table th{background:#087c49;color:white}
+.table-wrap{overflow-x:auto}
+.small-btn{border:0;padding:7px;border-radius:5px;background:#087c49;color:white;margin:2px}
+.logout{background:#dc2626}
+#loginBox{max-width:400px;margin:35px auto;background:white;padding:20px;border-radius:10px}
+#loginBox input{width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:6px}
+.hidden{display:none}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 
 <body>
 
+<div id="shop">
 <header>
 <h1>SellBazars</h1>
 <p>আপনার পছন্দের কেনাকাটা, এখন অনলাইনে!</p>
@@ -190,33 +84,19 @@ footer{
 <h2 style="text-align:center">আমাদের পণ্যসমূহ</h2>
 <div class="products" id="products"></div>
 
-<!-- Shopping Cart -->
-<div class="cart-section" id="cart-section">
+<div class="cart-section">
 <h2>🛒 My Shopping Cart (<span id="cart-count">0</span>)</h2>
-
 <div id="cart-details"></div>
-
 <h3 class="total" id="cart-total">মোট দাম: ৳0</h3>
-
-<button class="action" onclick="toggleCheckout()">
-Checkout / অর্ডার করুন
-</button>
+<button class="action" onclick="toggleCheckout()">Checkout / অর্ডার করুন</button>
 
 <div id="checkout">
 <h3>Customer Information</h3>
-
 <form id="orderForm">
 <input id="customerName" placeholder="আপনার নাম" required>
-
-<input id="customerPhone" type="tel"
-placeholder="মোবাইল নম্বর" required>
-
-<textarea id="customerAddress"
-placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা" required></textarea>
-
-<button type="submit" class="action">
-Confirm Order - WhatsApp
-</button>
+<input id="customerPhone" type="tel" placeholder="মোবাইল নম্বর" required>
+<textarea id="customerAddress" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা" required></textarea>
+<button type="submit" class="action">Confirm Order - WhatsApp</button>
 </form>
 </div>
 </div>
@@ -226,11 +106,80 @@ Confirm Order - WhatsApp
 <p>সারা বাংলাদেশে ডেলিভারি</p>
 <p>WhatsApp: 01714679313</p>
 <p>© 2026 SellBazars. All Rights Reserved.</p>
+<button class="admin-link" onclick="openLogin()">Admin Login</button>
 </footer>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="loginBox" class="hidden">
+<h2 style="color:#087c49;text-align:center">SellBazars Admin Login</h2>
+<input id="adminPassword" type="password" placeholder="Admin Password">
+<button class="action" style="width:100%" onclick="login()">Login</button>
+<button class="action logout" style="width:100%" onclick="closeLogin()">Back to Shop</button>
+<p id="loginError" style="color:red"></p>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+<header>
+<h1>SellBazars Admin</h1>
+<p>Admin Dashboard</p>
+<button class="admin-link logout" onclick="logout()">Logout</button>
+<button class="admin-link" onclick="backToShop()">View Website</button>
+</header>
+
+<div class="admin-box">
+<h3>📊 Sales Dashboard</h3>
+<div class="admin-grid">
+<div class="stat">মোট পণ্য<strong id="totalProducts">0</strong></div>
+<div class="stat">মোট অর্ডার<strong id="totalOrders">0</strong></div>
+<div class="stat">মোট অর্ডার মূল্য<strong id="totalSales">৳0</strong></div>
+<div class="stat">Pending Order<strong id="pendingOrders">0</strong></div>
+</div>
+</div>
+
+<div class="admin-box">
+<h3>➕ পণ্য যোগ / পরিবর্তন</h3>
+<input id="pName" placeholder="পণ্যের নাম">
+<input id="pPrice" type="number" min="1" placeholder="পণ্যের দাম">
+<select id="pCat">
+<option value="ইলেকট্রনিক্স">ইলেকট্রনিক্স</option>
+<option value="ফ্যাশন">ফ্যাশন</option>
+<option value="ঘর">ঘর ও গৃহস্থালি</option>
+<option value="অন্যান্য">অন্যান্য</option>
+</select>
+<input id="pPic" placeholder="পণ্যের Emoji (যেমন 📱)">
+<button class="action" onclick="saveProduct()">Save Product</button>
+<button class="action" style="background:#555" onclick="clearProductForm()">Clear</button>
+<p id="productMessage"></p>
+</div>
+
+<div class="admin-box">
+<h3>📦 Product Management</h3>
+<div class="table-wrap">
+<table class="admin-table">
+<thead><tr><th>পণ্য</th><th>দাম</th><th>কাজ</th></tr></thead>
+<tbody id="adminProducts"></tbody>
+</table>
+</div>
+</div>
+
+<div class="admin-box">
+<h3>🛒 Customer Orders</h3>
+<div class="table-wrap">
+<table class="admin-table">
+<thead>
+<tr><th>Order</th><th>Customer</th><th>Details</th><th>Total</th><th>Status</th><th>Action</th></tr>
+</thead>
+<tbody id="adminOrders"></tbody>
+</table>
+</div>
+<p id="noOrders"></p>
+</div>
+</div>
 
 <script>
-
-const items=[
+const defaultItems=[
 {name:"স্মার্ট ফোন",price:15000,cat:"ইলেকট্রনিক্স",pic:"📱"},
 {name:"হেডফোন",price:850,cat:"ইলেকট্রনিক্স",pic:"🎧"},
 {name:"স্মার্ট ওয়াচ",price:1200,cat:"ইলেকট্রনিক্স",pic:"⌚"},
@@ -241,217 +190,219 @@ const items=[
 {name:"ঘড়ি",price:1100,cat:"অন্যান্য",pic:"🕒"}
 ];
 
-let selected="সব";
-
+let items=JSON.parse(localStorage.getItem("sellbazars_products")||"null")||defaultItems;
 let cart=JSON.parse(localStorage.getItem("sellbazars_cart")||"[]");
+let orders=JSON.parse(localStorage.getItem("sellbazars_orders")||"[]");
+let selected="সব";
+let editIndex=-1;
 
+function saveProducts(){
+localStorage.setItem("sellbazars_products",JSON.stringify(items));
+}
 function saveCart(){
- localStorage.setItem("sellbazars_cart",JSON.stringify(cart));
+localStorage.setItem("sellbazars_cart",JSON.stringify(cart));
 }
-
+function saveOrders(){
+localStorage.setItem("sellbazars_orders",JSON.stringify(orders));
+}
+function money(n){
+return Number(n).toLocaleString("en-US");
+}
 function filter(cat){
- selected=cat;
- showProducts();
+selected=cat;
+showProducts();
 }
-
 function showProducts(){
-
 let q=document.getElementById("search").value.toLowerCase();
-
-let list=items.filter(p=>
- (selected==="সব"||p.cat===selected)&&
- p.name.toLowerCase().includes(q)
-);
-
-document.getElementById("products").innerHTML=
-list.map((p,i)=>`
-<div class="product">
-<div class="pic">${p.pic}</div>
+let list=items.filter(p=>(selected==="সব"||p.cat===selected)&&p.name.toLowerCase().includes(q));
+document.getElementById("products").innerHTML=list.map(p=>{
+let i=items.indexOf(p);
+return `<div class="product">
+<div class="pic">${p.pic||"📦"}</div>
 <h3>${p.name}</h3>
-<p class="price">৳ ${p.price.toLocaleString("en-US")}</p>
-
-<button onclick="order(${items.indexOf(p)})">
-Buy Now
-</button>
-
-<button onclick="addToCart(${items.indexOf(p)})">
-Add to Cart
-</button>
-</div>
-`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি</p>";
-
+<p class="price">৳ ${money(p.price)}</p>
+<button onclick="order(${i})">Buy Now</button>
+<button onclick="addToCart(${i})">Add to Cart</button>
+</div>`;
+}).join("")||"<p>কোনো পণ্য পাওয়া যায়নি</p>";
 }
-
-function addToCart(index){
-
-let p=items[index];
-
-let existing=cart.find(x=>x.name===p.name);
-
-if(existing){
- existing.qty++;
-}else{
- cart.push({
- name:p.name,
- price:p.price,
- qty:1
- });
-}
-
-saveCart();
-showCart();
-
+function addToCart(i){
+let p=items[i];
+let old=cart.find(x=>x.name===p.name);
+if(old)old.qty++;
+else cart.push({name:p.name,price:p.price,qty:1});
+saveCart();showCart();
 alert(p.name+" কার্টে যোগ হয়েছে!");
-
 }
-
 function showCart(){
-
-let html="";
-let total=0;
-let count=0;
-
+let html="",total=0,count=0;
 cart.forEach((p,i)=>{
-
-total+=p.price*p.qty;
-count+=p.qty;
-
-html+=`
-<div class="cart-item">
-
-<strong>${p.name}</strong>
-<br>
-দাম: ৳${p.price.toLocaleString("en-US")}
-
+total+=p.price*p.qty;count+=p.qty;
+html+=`<div class="cart-item"><strong>${p.name}</strong><br>
+দাম: ৳${money(p.price)}
 <div class="cart-controls">
-
 <button onclick="changeQty(${i},-1)">−</button>
-
 <strong>${p.qty}</strong>
-
 <button onclick="changeQty(${i},1)">+</button>
-
-<button class="remove" onclick="removeItem(${i})">
-Remove
-</button>
-
-</div>
-</div>
-`;
-
+<button class="remove" onclick="removeItem(${i})">Remove</button>
+</div></div>`;
 });
-
-document.getElementById("cart-details").innerHTML=
-html||"<p>তোমার কার্ট এখন খালি!</p>";
-
-document.getElementById("cart-total").innerText=
-"মোট দাম: ৳"+total.toLocaleString("en-US");
-
+document.getElementById("cart-details").innerHTML=html||"<p>তোমার কার্ট এখন খালি!</p>";
+document.getElementById("cart-total").innerText="মোট দাম: ৳"+money(total);
 document.getElementById("cart-count").innerText=count;
-
 }
-
 function changeQty(i,n){
-
 cart[i].qty+=n;
-
-if(cart[i].qty<=0){
- cart.splice(i,1);
+if(cart[i].qty<=0)cart.splice(i,1);
+saveCart();showCart();
 }
-
-saveCart();
-showCart();
-
-}
-
 function removeItem(i){
-
-cart.splice(i,1);
-
-saveCart();
-showCart();
-
+cart.splice(i,1);saveCart();showCart();
 }
-
 function toggleCheckout(){
-
-if(cart.length===0){
- alert("আগে কার্টে পণ্য যোগ করো!");
- return;
-}
-
+if(!cart.length){alert("আগে কার্টে পণ্য যোগ করো!");return;}
 let box=document.getElementById("checkout");
-
-box.style.display=
-box.style.display==="none"?"block":"none";
-
+box.style.display=box.style.display==="none"?"block":"none";
 }
-
-function order(index){
-
-let p=items[index];
-
-let msg=
-"আমি "+p.name+
-" অর্ডার করতে চাই। দাম: ৳"+p.price+
-"। আমার নাম ও ঠিকানা জানানোর ব্যবস্থা করুন।";
-
-window.open(
-"https://wa.me/8801714679313?text="+encodeURIComponent(msg),
-"_blank"
-);
-
+function order(i){
+let p=items[i];
+let msg="আমি "+p.name+" অর্ডার করতে চাই। দাম: ৳"+p.price+"। আমার নাম ও ঠিকানা জানানোর ব্যবস্থা করুন।";
+window.open("https://wa.me/8801714679313?text="+encodeURIComponent(msg),"_blank");
 }
-
 document.getElementById("orderForm").addEventListener("submit",function(e){
-
 e.preventDefault();
-
-if(cart.length===0){
- alert("কার্ট খালি!");
- return;
-}
-
+if(!cart.length){alert("কার্ট খালি!");return;}
 let name=document.getElementById("customerName").value;
 let phone=document.getElementById("customerPhone").value;
 let address=document.getElementById("customerAddress").value;
-
 let total=0;
-
-let msg="🛒 SellBazars Order\n\n";
-
-msg+="Customer Name: "+name+"\n";
-msg+="Phone: "+phone+"\n";
-msg+="Address: "+address+"\n\n";
-
-msg+="Products:\n";
-
-cart.forEach((p,i)=>{
-
-let subtotal=p.price*p.qty;
-
-total+=subtotal;
-
-msg+=(i+1)+". "+p.name+
-" | Qty: "+p.qty+
-" | Price: ৳"+subtotal+"\n";
-
+let orderItems=cart.map(p=>{
+total+=p.price*p.qty;
+return {...p};
 });
-
+let newOrder={
+id:Date.now(),
+name,phone,address,
+items:orderItems,
+total,
+status:"Pending",
+date:new Date().toLocaleString("bn-BD")
+};
+orders.push(newOrder);
+saveOrders();
+let msg="🛒 SellBazars Order\n\nCustomer Name: "+name+"\nPhone: "+phone+"\nAddress: "+address+"\n\nProducts:\n";
+orderItems.forEach((p,i)=>{
+msg+=(i+1)+". "+p.name+" | Qty: "+p.qty+" | Price: ৳"+(p.price*p.qty)+"\n";
+});
 msg+="\nTotal Amount: ৳"+total;
-
-window.open(
-"https://wa.me/8801714679313?text="+encodeURIComponent(msg),
-"_blank"
-);
-
+window.open("https://wa.me/8801714679313?text="+encodeURIComponent(msg),"_blank");
 });
 
+function openLogin(){
+document.getElementById("shop").style.display="none";
+document.getElementById("loginBox").classList.remove("hidden");
+document.getElementById("adminPassword").value="";
+}
+function closeLogin(){
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("shop").style.display="block";
+}
+function login(){
+if(document.getElementById("adminPassword").value==="SellBazars@2026"){
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("adminPanel").style.display="block";
+renderAdmin();
+}else{
+document.getElementById("loginError").innerText="Password ভুল হয়েছে!";
+}
+}
+function logout(){
+document.getElementById("adminPanel").style.display="none";
+document.getElementById("shop").style.display="block";
+}
+function backToShop(){logout();}
+
+function saveProduct(){
+let name=document.getElementById("pName").value.trim();
+let price=Number(document.getElementById("pPrice").value);
+let cat=document.getElementById("pCat").value;
+let pic=document.getElementById("pPic").value.trim()||"📦";
+if(!name||!price||price<1){
+alert("পণ্যের নাম ও সঠিক দাম লিখুন!");
+return;
+}
+let p={name,price,cat,pic};
+if(editIndex>=0)items[editIndex]=p;
+else items.push(p);
+saveProducts();
+clearProductForm();
+showProducts();
+renderAdmin();
+document.getElementById("productMessage").innerText="পণ্য সফলভাবে সংরক্ষণ হয়েছে!";
+}
+function editProduct(i){
+let p=items[i];
+document.getElementById("pName").value=p.name;
+document.getElementById("pPrice").value=p.price;
+document.getElementById("pCat").value=p.cat;
+document.getElementById("pPic").value=p.pic;
+editIndex=i;
+document.getElementById("productMessage").innerText="এখন তথ্য পরিবর্তন করে Save Product চাপুন।";
+window.scrollTo(0,0);
+}
+function deleteProduct(i){
+if(confirm("এই পণ্যটি মুছে ফেলতে চাও?")){
+items.splice(i,1);
+saveProducts();showProducts();renderAdmin();
+}
+}
+function clearProductForm(){
+editIndex=-1;
+["pName","pPrice","pPic"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("productMessage").innerText="";
+}
+function changeStatus(i,value){
+orders[i].status=value;
+saveOrders();renderAdmin();
+}
+function deleteOrder(i){
+if(confirm("এই অর্ডারটি মুছে ফেলতে চাও?")){
+orders.splice(i,1);saveOrders();renderAdmin();
+}
+}
+function renderAdmin(){
+document.getElementById("totalProducts").innerText=items.length;
+document.getElementById("totalOrders").innerText=orders.length;
+document.getElementById("totalSales").innerText="৳"+money(orders.reduce((s,o)=>s+o.total,0));
+document.getElementById("pendingOrders").innerText=orders.filter(o=>o.status==="Pending").length;
+
+document.getElementById("adminProducts").innerHTML=items.map((p,i)=>`
+<tr><td>${p.pic} ${p.name}</td><td>৳${money(p.price)}</td>
+<td><button class="small-btn" onclick="editProduct(${i})">Edit</button>
+<button class="small-btn remove" onclick="deleteProduct(${i})">Delete</button></td></tr>`).join("");
+
+document.getElementById("adminOrders").innerHTML=orders.map((o,i)=>`
+<tr>
+<td>#${i+1}<br>${o.date}</td>
+<td>${o.name}<br>${o.phone}<br>${o.address}</td>
+<td>${o.items.map(p=>p.name+" × "+p.qty).join("<br>")}</td>
+<td>৳${money(o.total)}</td>
+<td>
+<select onchange="changeStatus(${i},this.value)">
+<option ${o.status==="Pending"?"selected":""}>Pending</option>
+<option ${o.status==="Confirmed"?"selected":""}>Confirmed</option>
+<option ${o.status==="Delivered"?"selected":""}>Delivered</option>
+<option ${o.status==="Cancelled"?"selected":""}>Cancelled</option>
+</select>
+</td>
+<td><button class="small-btn remove" onclick="deleteOrder(${i})">Delete</button></td>
+</tr>`).join("");
+document.getElementById("noOrders").innerText=orders.length?"":"এখনো কোনো অর্ডার নেই।";
+}
 showProducts();
 showCart();
-
 </script>
-
 </body>
 </html>
-Did you like this feature?
+
+HTML
