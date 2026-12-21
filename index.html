@@ -144,6 +144,58 @@ showProducts();
     <textarea id="customerAddress" placeholder="সম্পূর্ণ ঠিকানা" required></textarea><br><br>
     <button type="submit">Confirm Order</button>
     <button type="button"
+      <style>
+.cart-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.cart-controls button {
+  padding: 8px 14px;
+  cursor: pointer;
+}
+</style>
+
+<script>
+function showCart() {
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  let total = 0;
+
+  let html = "<h2>My Shopping Cart</h2>";
+
+  cart.forEach((p, i) => {
+    total += p.price * (p.qty || 1);
+    html += `
+      <div>
+        ${p.name} - ৳${p.price}
+        <button onclick="changeQty(${i},-1)">−</button>
+        ${p.qty || 1}
+        <button onclick="changeQty(${i},1)">+</button>
+        <button onclick="removeItem(${i})">Remove</button>
+      </div>`;
+  });
+
+  html += `<h3>Total: ৳${total}</h3>`;
+  document.getElementById("cart-details").innerHTML = html;
+}
+
+function changeQty(i, n) {
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  cart[i].qty = (cart[i].qty || 1) + n;
+  if (cart[i].qty < 1) cart[i].qty = 1;
+  localStorage.setItem("cart", JSON.stringify(cart));
+  showCart();
+}
+
+function removeItem(i) {
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  cart.splice(i, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  showCart();
+}
+</script>
+
+<div id="cart-details"></div>
 </body>
 </html>
 
