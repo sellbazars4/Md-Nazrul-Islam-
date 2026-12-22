@@ -270,6 +270,10 @@ let p=items[i];
 let msg="আমি "+p.name+" অর্ডার করতে চাই। দাম: ৳"+p.price+"। আমার নাম ও ঠিকানা জানানোর ব্যবস্থা করুন।";
 window.open("https://wa.me/8801714679313?text="+encodeURIComponent(msg),"_blank");
 }
+cart=[];
+saveCart();
+showCart();
+showProducts();
 document.getElementById("orderForm").addEventListener("submit",function(e){
 e.preventDefault();
 if(!cart.length){alert("কার্ট খালি!");return;}
@@ -290,6 +294,14 @@ status:"Pending",
 date:new Date().toLocaleString("bn-BD")
 };
 orders.push(newOrder);
+orderItems.forEach(op=>{
+let p=items.find(x=>x.name===op.name);
+if(p){
+p.stock=Math.max(0,(p.stock??0)-op.qty);
+}
+});
+
+saveProducts();
 saveOrders();
 let msg="🛒 SellBazars Order\n\nCustomer Name: "+name+"\nPhone: "+phone+"\nAddress: "+address+"\n\nProducts:\n";
 orderItems.forEach((p,i)=>{
