@@ -370,23 +370,62 @@ if(confirm("এই অর্ডারটি মুছে ফেলতে চা�
 orders.splice(i,1);saveOrders();renderAdmin();
 }
 }
+function callCustomer(phone){
+window.location.href="tel:"+phone;
+}
+
+function whatsappCustomer(o){
+let msg="প্রিয় "+o.name+
+", আপনার SellBazars অর্ডার #"+o.id+
+" এর বর্তমান অবস্থা: "+o.status+
+". মোট মূল্য: ৳"+o.total;
+window.open(
+"https://wa.me/88"+o.phone.replace(/\D/g,"")+
+"?text="+encodeURIComponent(msg),
+"_blank"
+);
+}
+
 function renderAdmin(){
+
 document.getElementById("totalProducts").innerText=items.length;
+
 document.getElementById("totalOrders").innerText=orders.length;
-document.getElementById("totalSales").innerText="৳"+money(orders.reduce((s,o)=>s+o.total,0));
-document.getElementById("pendingOrders").innerText=orders.filter(o=>o.status==="Pending").length;
 
-document.getElementById("adminProducts").innerHTML=items.map((p,i)=>`
-<tr><td>${p.pic} ${p.name}</td><td>৳${money(p.price)}</td>
-<td><button class="small-btn" onclick="editProduct(${i})">Edit</button>
-<button class="small-btn remove" onclick="deleteProduct(${i})">Delete</button></td></tr>`).join("");
+document.getElementById("totalSales").innerText=
+"৳"+money(orders.reduce((s,o)=>s+o.total,0));
 
-document.getElementById("adminOrders").innerHTML=orders.map((o,i)=>`
+document.getElementById("pendingOrders").innerText=
+orders.filter(o=>o.status==="Pending").length;
+
+document.getElementById("adminProducts").innerHTML=
+items.map((p,i)=>`
+<tr>
+<td>${p.pic} ${p.name}</td>
+<td>৳${money(p.price)}</td>
+<td>
+<button class="small-btn" onclick="editProduct(${i})">Edit</button>
+<button class="small-btn remove" onclick="deleteProduct(${i})">Delete</button>
+</td>
+</tr>`).join("");
+
+document.getElementById("adminOrders").innerHTML=
+orders.map((o,i)=>`
 <tr>
 <td>#${i+1}<br>${o.date}</td>
-<td>${o.name}<br>${o.phone}<br>${o.address}</td>
-<td>${o.items.map(p=>p.name+" × "+p.qty).join("<br>")}</td>
+
+<td>
+${o.name}<br>
+${o.phone}<br>
+${o.address}
+</td>
+
+<td>
+${o.items.map(p=>p.name+" × "+p.qty).join("<br>")}
+</td>
+
 <td>৳${money(o.total)}</td>
+
 <td>
 <select onchange="changeStatus(${i},this.value)">
 <option ${o.status==="Pending"?"selected":""}>Pending</option>
@@ -395,10 +434,24 @@ document.getElementById("adminOrders").innerHTML=orders.map((o,i)=>`
 <option ${o.status==="Cancelled"?"selected":""}>Cancelled</option>
 </select>
 </td>
-<td><button class="small-btn remove" onclick="deleteOrder(${i})">Delete</button></td>
+
+<td>
+<button class="small-btn"
+onclick="callCustomer('${o.phone}')">Call</button>
+
+<button class="small-btn"
+onclick="whatsappCustomer(orders[${i}])">WhatsApp</button>
+
+<button class="small-btn remove"
+onclick="deleteOrder(${i})">Delete</button>
+</td>
+
 </tr>`).join("");
-document.getElementById("noOrders").innerText=orders.length?"":"এখনো কোনো অর্ডার নেই।";
+
+document.getElementById("noOrders").innerText=
+orders.length?"":"এখনো কোনো অর্ডার নেই।";
 }
+
 showProducts();
 showCart();
 </script>
