@@ -416,6 +416,7 @@ items.map((p,i)=>`
 <tr>
 <td>${p.pic} ${p.name}</td>
 <td>৳${money(p.price)}</td>
+<td>${p.stock ?? 0} টি</td>
 <td>
 <button class="small-btn" onclick="editProduct(${i})">Edit</button>
 <button class="small-btn remove" onclick="deleteProduct(${i})">Delete</button>
