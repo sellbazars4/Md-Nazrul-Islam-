@@ -351,7 +351,8 @@ if(!name||!price||price<1){
 alert("পণ্যের নাম ও সঠিক দাম লিখুন!");
 return;
 }
-let p={name,price,cat,pic};
+let stock=Number(document.getElementById("pStock").value);
+let p={name,price,cat,pic,stock};
 if(editIndex>=0)items[editIndex]=p;
 else items.push(p);
 saveProducts();
