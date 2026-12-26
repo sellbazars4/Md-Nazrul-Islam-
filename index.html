@@ -365,6 +365,7 @@ function editProduct(i){
 let p=items[i];
 document.getElementById("pName").value=p.name;
 document.getElementById("pPrice").value=p.price;
+document.getElementById("pStock").value=p.stock ?? 0;
 document.getElementById("pCat").value=p.cat;
 document.getElementById("pPic").value=p.pic;
 editIndex=i;
